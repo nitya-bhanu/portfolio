@@ -1,0 +1,41 @@
+<nav class="navbar glass">
+  <div class="container nav-content">
+    <div class="logo">
+      <span class="text-gradient">NBG.</span>
+    </div>
+
+    <!-- Desktop Menu -->
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- Theme Toggle -->
+      <button (click)="themeService.toggleTheme()" class="theme-toggle" [title]="'Switch to ' + (themeService.theme() === 'dark' ? 'light' : 'dark') + ' mode'">
+        @if (themeService.theme() === 'dark') {
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        } @else {
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        }
+      </button>
+
+      <!-- Mobile Menu Toggle -->
+      <button (click)="toggleMenu()" class="mobile-toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  @if (isMenuOpen) {
+    <div class="mobile-drawer glass">
+      <ul class="mobile-nav-links">
+        <li><a href="#projects" (click)="isMenuOpen = false">Projects</a></li>
+        <li><a href="#experience" (click)="isMenuOpen = false">Experience</a></li>
+        <li><a href="#contact" (click)="isMenuOpen = false">Contact</a></li>
+      </ul>
+    </div>
+  }
+</nav>
