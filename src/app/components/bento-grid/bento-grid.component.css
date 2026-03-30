@@ -1,5 +1,6 @@
 .bento-section {
   padding: 100px 0;
+  position: relative;
 }
 
 .section-header {
@@ -21,25 +22,26 @@
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: minmax(280px, auto); /* Changed to minmax to allow content to grow */
+  grid-auto-rows: minmax(280px, auto);
   gap: 1.5rem;
 }
 
 .bento-item {
   border-radius: 24px;
-  padding: 2.5rem; /* Increased padding */
+  padding: 2.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
-  height: 100%; /* Ensure it fills the grid cell */
+  height: 100%;
+  cursor: pointer;
 }
 
 .project-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px) scale(1.01);
   border-color: var(--accent-blue);
-  box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.15);
 }
 
 .large {
@@ -80,7 +82,7 @@
   text-transform: uppercase;
   color: var(--accent-blue);
   margin-bottom: 1rem;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 }
 
 .card-title {
@@ -92,7 +94,8 @@
 .card-description {
   color: var(--text-secondary);
   font-size: 0.95rem;
-  margin-bottom: 1.5rem; /* Slightly reduced to save space */
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
 }
 
 .terminal-preview {
@@ -129,7 +132,6 @@
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
 }
 
 .tech-tag {
@@ -148,20 +150,122 @@
 }
 
 .card-footer {
-  margin-top: auto; /* Push to bottom */
-  padding-top: 1rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
 }
 
-.card-link {
+.read-more {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text-primary);
-  transition: color 0.2s;
+  font-size: 0.85rem;
+  color: var(--accent-blue);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
 }
 
-.card-link:hover {
+.project-card:hover .read-more {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Slide-over Overlays */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 1001;
+}
+
+.project-detail-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 600px;
+  background: var(--bg-primary);
+  border-left: 1px solid var(--border-color);
+  z-index: 1002;
+  padding: 4rem 3rem;
+  overflow-y: auto;
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg);
+  border-color: var(--accent-blue);
   color: var(--accent-blue);
+}
+
+.overlay-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 1rem 0;
+  letter-spacing: -1px;
+}
+
+.large-stack {
+  margin: 1.5rem 0 3rem 0;
+  gap: 0.75rem;
+}
+
+.large-stack .tech-tag {
+  font-size: 0.85rem;
+  padding: 0.4rem 1rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-blue);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.detail-section {
+  margin-bottom: 3rem;
+}
+
+.detail-section p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.overlay-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+}
+
+.overlay-cta:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
 }
