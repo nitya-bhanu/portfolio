@@ -1,5 +1,5 @@
 .education-section {
-  padding: 100px 0;
+  padding: 100px 1rem;
 }
 
 .education-grid {
@@ -140,7 +140,7 @@
 
 @media (max-width: 768px) {
   .education-section {
-    padding: 60px 0;
+    padding: 60px 1rem;
   }
   .education-card, .cert-item {
     padding: 1.5rem;

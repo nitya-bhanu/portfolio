@@ -1,5 +1,5 @@
 .tech-filter-section {
-  padding: 4rem 0;
+  padding: 4rem 1rem;
 }
 
 /* Collapsed Preview State */
@@ -486,11 +486,21 @@
   
   .preview-categories {
     justify-content: center;
+    flex-wrap: wrap;
   }
   
   .expand-toggle-btn {
     width: 100%;
     justify-content: center;
+  }
+  
+  .collapsed-preview {
+    padding: 1.5rem;
+  }
+  
+  .category-preview {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
   }
   
   .search-sort-controls {
