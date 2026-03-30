@@ -3,27 +3,12 @@
   position: relative;
 }
 
-.section-header {
-  margin-bottom: 4rem;
-  text-align: center;
-}
-
-.section-title {
-  font-size: 2.5rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-}
-
-.section-subtitle {
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-}
-
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: minmax(280px, auto);
   gap: 1.5rem;
+  width: 100%; /* Ensure full width */
 }
 
 .bento-item {
@@ -36,10 +21,17 @@
   overflow: hidden;
   height: 100%;
   cursor: pointer;
+  background: var(--bg-secondary); /* Added a base background */
+}
+
+@media (max-width: 768px) {
+  .bento-item {
+    padding: 1.75rem;
+  }
 }
 
 .project-card:hover {
-  transform: translateY(-8px) scale(1.01);
+  transform: translateY(-8px);
   border-color: var(--accent-blue);
   box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.15);
 }
@@ -69,6 +61,7 @@
   .bento-grid {
     grid-template-columns: 1fr;
     grid-auto-rows: auto;
+    gap: 1.25rem; /* Slightly smaller gap on mobile */
   }
   .large, .medium, .small {
     grid-column: span 1;
@@ -166,9 +159,18 @@
   transition: all 0.3s ease;
 }
 
-.project-card:hover .read-more {
-  opacity: 1;
-  transform: translateX(0);
+@media (min-width: 1025px) {
+  .project-card:hover .read-more {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .read-more {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 /* Slide-over Overlays */
@@ -195,6 +197,12 @@
   box-shadow: -20px 0 50px rgba(0, 0, 0, 0.5);
 }
 
+@media (max-width: 640px) {
+  .project-detail-overlay {
+    padding: 5rem 1.25rem 3rem 1.25rem;
+  }
+}
+
 .close-btn {
   position: absolute;
   top: 2rem;
@@ -218,7 +226,7 @@
 }
 
 .overlay-title {
-  font-size: 2.5rem;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
   font-weight: 800;
   margin: 1rem 0;
   letter-spacing: -1px;

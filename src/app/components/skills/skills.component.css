@@ -4,30 +4,48 @@
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .skills-section {
+    padding: 60px 0;
+  }
 }
 
 .skill-category {
   padding: 2rem;
   border-radius: 20px;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--bg-secondary);
+  height: 100%;
+  border: 1px solid var(--border-color);
 }
 
 .skill-category:hover {
   border-color: var(--accent-blue);
   transform: translateY(-5px);
+  box-shadow: 0 10px 30px -15px rgba(59, 130, 246, 0.15);
 }
 
 .category-title {
   font-size: 1.1rem;
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
   color: var(--accent-blue);
+  letter-spacing: 0.5px;
 }
 
 .category-list {
   font-size: 0.95rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .skill-category {
+    padding: 1.5rem;
+  }
 }

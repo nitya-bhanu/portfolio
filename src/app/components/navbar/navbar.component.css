@@ -83,7 +83,7 @@
   top: 70px;
   left: 0;
   right: 0;
-  padding: 2rem;
+  padding: 1.5rem; /* Adjusted for mobile */
   border-top: none;
   animation: slideDown 0.3s ease;
 }
