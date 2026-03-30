@@ -5,11 +5,12 @@ import { TimelineComponent } from '../timeline/timeline.component';
 import { SkillsComponent } from '../skills/skills.component';
 import { EducationComponent } from '../education/education.component';
 import { FooterComponent } from '../footer/footer.component';
+import { TechStackFilterComponent } from '../tech-stack-filter/tech-stack-filter.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [HeroComponent, BentoGridComponent, TimelineComponent, SkillsComponent, EducationComponent, FooterComponent],
+  imports: [HeroComponent, BentoGridComponent, TimelineComponent, SkillsComponent, EducationComponent, FooterComponent, TechStackFilterComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

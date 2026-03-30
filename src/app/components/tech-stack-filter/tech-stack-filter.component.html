@@ -1,0 +1,185 @@
+<section id="tech-filter" class="container tech-filter-section">
+  <div class="section-header">
+    <h2 class="section-title">Tech Stack <span class="text-gradient">Explorer</span></h2>
+    <p class="section-subtitle">Filter and explore the complete technology arsenal.</p>
+  </div>
+
+  <!-- Collapsed State - Preview Card -->
+  @if (!isExpanded) {
+    <div class="collapsed-preview glass" appScrollReveal>
+      <div class="preview-content">
+        <div class="preview-stats">
+          <div class="stat-item">
+            <span class="stat-number">{{ techStack.length }}</span>
+            <span class="stat-label">Technologies</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">{{ filterOptions.length }}</span>
+            <span class="stat-label">Categories</span>
+          </div>
+        </div>
+        <div class="preview-categories">
+          @for (option of filterOptions.slice(0, 4); track option.category) {
+            <span class="category-preview" [style.background-color]="option.color + '20'" [style.color]="option.color">
+              {{ option.label }}
+            </span>
+          }
+          @if (filterOptions.length > 4) {
+            <span class="more-categories">+{{ filterOptions.length - 4 }} more</span>
+          }
+        </div>
+      </div>
+      <button class="expand-toggle-btn" (click)="toggleExpanded()">
+        <span>Explore Tech Stack</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+    </div>
+  }
+
+  <!-- Expanded State -->
+  @if (isExpanded) {
+    <div class="expanded-content" [@expandCollapse]>
+      <!-- Filter Controls -->
+      <div class="filter-controls glass">
+        <!-- Category Filters -->
+        <div class="category-filters">
+          <h3>Categories</h3>
+          <div class="filter-pills">
+            @for (option of filterOptions; track option.category) {
+              <button 
+                class="filter-pill"
+                [class.active]="isFilterActive(option.category)"
+                [style.background-color]="isFilterActive(option.category) ? option.color : 'transparent'"
+                [style.border-color]="option.color"
+                [style.color]="isFilterActive(option.category) ? 'white' : option.color"
+                (click)="toggleFilter(option.category)">
+                <span class="filter-icon">{{ getCategoryIcon(option.category) }}</span>
+                <span class="filter-label">{{ option.label }}</span>
+                <span class="filter-count">{{ option.count }}</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Search and Sort -->
+        <div class="search-sort-controls">
+          <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input 
+              type="text" 
+              placeholder="Search technologies..." 
+              [(ngModel)]="searchTerm"
+              (input)="onSearchChange()"
+              class="search-input">
+          </div>
+
+          <div class="sort-control">
+            <label for="sort-select">Sort by:</label>
+            <select 
+              id="sort-select"
+              [(ngModel)]="sortBy"
+              (change)="onSortChange()"
+              class="sort-select">
+              <option value="name">Name</option>
+              <option value="proficiency">Proficiency</option>
+            </select>
+          </div>
+
+          @if (getActiveFilterCount() > 0) {
+            <button class="clear-filters-btn" (click)="clearAllFilters()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+              Clear Filters
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Results Summary -->
+      <div class="results-summary">
+        <p>Showing <span class="highlight">{{ filteredTechStack.length }}</span> of <span class="highlight">{{ techStack.length }}</span> technologies</p>
+      </div>
+
+      <!-- Tech Stack Grid -->
+      <div class="tech-grid">
+        @for (item of filteredTechStack; track item.name; let i = $index) {
+          <div 
+            class="tech-card glass"
+            appScrollReveal
+            [delay]="i * 50"
+            [direction]="'up'"
+            [distance]="20">
+            
+            <div class="tech-header">
+              <div class="tech-icon" [style.background-color]="item.color + '20'">
+                <span class="icon">{{ item.icon }}</span>
+              </div>
+              <div class="tech-info">
+                <h4 class="tech-name">{{ item.name }}</h4>
+                <span class="tech-category" [style.color]="getCategoryColor(item.category)">
+                  {{ formatCategoryLabel(item.category) }}
+                </span>
+              </div>
+            </div>
+
+            <div class="tech-metrics">
+              <!-- Proficiency Bar -->
+              <div class="proficiency-metric">
+                <div class="metric-header">
+                  <span class="metric-label">Proficiency</span>
+                  <span class="metric-value" [style.color]="getProficiencyColor(item.proficiency)">
+                    {{ item.proficiency }}%
+                  </span>
+                </div>
+                <div class="proficiency-bar">
+                  <div 
+                    class="proficiency-fill"
+                    [style.width.%]="item.proficiency"
+                    [style.background-color]="getProficiencyColor(item.proficiency)">
+                  </div>
+                </div>
+                <span class="proficiency-label">{{ getProficiencyLabel(item.proficiency) }}</span>
+              </div>
+            </div>
+
+            <!-- Project Tags -->
+            @if (item.projects.length > 0) {
+              <div class="project-tags">
+                @for (project of item.projects; track project) {
+                  <span class="project-tag">{{ project.toUpperCase() }}</span>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Empty State -->
+      @if (filteredTechStack.length === 0) {
+        <div class="empty-state glass">
+          <div class="empty-icon">🔍</div>
+          <h3>No technologies found</h3>
+          <p>Try adjusting your filters or search terms</p>
+          <button class="reset-btn" (click)="clearAllFilters()">Reset Filters</button>
+        </div>
+      }
+
+      <!-- Collapse Button -->
+      <div class="collapse-section">
+        <button class="collapse-toggle-btn" (click)="toggleExpanded()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+          <span>Collapse Tech Stack</span>
+        </button>
+      </div>
+    </div>
+  }
+</section>
